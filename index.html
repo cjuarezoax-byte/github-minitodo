@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini To‑Do • Supabase + HTML/CSS/JS</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>✅ Mini To‑Do</h1>
+    <nav id="auth-bar">
+      <div id="when-signed-out">
+        <input id="email" type="email" placeholder="tu@correo.com" />
+        <button id="btn-magic">Enviar magic link</button>
+      </div>
+      <div id="when-signed-in" class="hidden">
+        <span id="whoami"></span>
+        <button id="btn-signout">Salir</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="new-task" class="card hidden">
+      <form id="task-form">
+        <input id="task-input" type="text" placeholder="Escribe una nueva tarea…" required />
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <label>
+          <input type="checkbox" id="show-done" checked />
+          Mostrar completadas
+        </label>
+        <button id="btn-refresh" title="Actualizar">↻</button>
+      </div>
+      <ul id="task-list" class="tasks"></ul>
+      <template id="task-item-tpl">
+        <li class="task">
+          <label class="task-main">
+            <input type="checkbox" class="task-check" />
+            <span class="task-title"></span>
+          </label>
+          <div class="task-meta">
+            <time class="task-date"></time>
+            <button class="task-delete" title="Eliminar">🗑️</button>
+          </div>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <footer class="container muted">
+    <p>
+      Hecho con <a href="https://supabase.com" target="_blank" rel="noreferrer">Supabase</a>.
+      Coloca tu <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en <code>app.js</code>.
+    </p>
+  </footer>
+</body>
+</html>
